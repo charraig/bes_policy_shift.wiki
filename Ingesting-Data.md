@@ -4,4 +4,4 @@ There are a few ways to get the data that you need to run this analysis pipeline
     * id
 1. For anything else, download the raw dataset from the link above, and modify `ingest_data.R` and/or `config.R`:
     * `ingest_data.R` to modify the row-level filters applied
-    * `config.R` to modify the selected columns (and how to process them)
+    * `config.R` to modify the selected columns (and how to process them -- see Cleaning Data wiki page)
