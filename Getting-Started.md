@@ -16,4 +16,3 @@ In RStudio, open `policy_shift.Rproj` and then in the console
 install.packages('renv')
 renv::restore
 ```
-```
