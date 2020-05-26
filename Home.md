@@ -32,22 +32,26 @@ The BES survey data was conducted in waves (16 waves as of June 2019). Some nota
   * Wave 7: Conducted in April and May 2016 after Corbyn had been the Labour Party leader for 8 - 9 months.
   * Wave 16: May - June 2019
 
+## Variable Overview
 The data is structured so that there is one row per respondent. The "wave" (e.g. `wave1`, `wave2`, etc.) variables are binary and indicate whether or not the respondent was surveyed in that wave.
 
-## Variable Overview
+Response variables are generally structured in sets of waves, such as `lr1W1W2W3W4W5`. In the given example, this variable name indicates that the respondent was asked the "lr1" question in the earliest wave (1 through 5) in which they were surveyed. Then, of course, there would be other variables for the "lr1" question for later waves, e.g. `lr1W6`. 
 
-Response variables are generally structured in sets of waves, such as `lr1W1W2W3W4W5`. In the given example, this variable name indicates that the respondent was asked the "lr1" question in the earliest wave (1 through 5) in which they were surveyed. Then, of course, there would be other variables for the "lr1" question for later waves.
-
-> ✅ Moving forward, we will call the group of all variables for a single question (e.g. [`lr1W1W2W3W4W5`, `lr1W6`, ...]) an "item group".
+> ✅ Moving forward, we will use the following terminology:
+>  * __Item__: The question asked, regardless of wave. Example: "lr1" is an item asked in various waves.
+>  * __Wave__: A single wave, e.g. Wave 1.
+>  * __Wave Cluster__: The wave grouping attached to an item, e.g. "W1W2W3W4W5".
+>  * __Item Cluster__ or __Variable__: A specific item and wave cluster, e.g. "lr1W1W2W3W4W5".
+>  * __Item Group__: The group of all item clusters for an item, e.g. [`lr1W1W2W3W4W5`, `lr1W6`, ...].
 
 There are, however, some variables that don't follow this structure clearly. The codebook states that (specifically for weight columns):
 
 > To avoid increasingly long variable names, from wave 10 onwards we adopt a new naming convention, which covers the start and end waves of the cumulative weights (e.g. wt_full_W1_W13, which covers respondents who have taken all waves between wave 1 and wave 13).
 
-This would indicate that a variable using this underscore notation would follow the same principle. For example, `workingStatusW6_W14` is essentially `workingStatusW6W7W8W9W10W11W12W13W14`. During cleaning, we will require (see below for details) that all variable names strictly follow the "long" variable name notation, with each wave in which the question was asked explicitly included. So:
+This would indicate that a variable using this underscore notation would follow the same principle, e.g. `educationW1_W6` is essentially `educationW1W2W3W4W5W6`. However, there are also separate `educationW2`, `educationW3`, `educationW4`, and `educationW6` variables. So, during cleaning, we require that all variable names strictly follow the "long" variable name notation, with each wave in which the question was asked explicitly included. There are two obvious scenarios for this underscore notation, that it encompasses all waves between or it does not. To rename variables according to those scenarios:
 
-  * If the "working status" question was actually asked in all waves 6 through 14, `workingStatusW6_W14` will need to be renamed to `workingStatusW6W7W8W9W10W11W12W13W14` prior to processing.
-  * If the "working status" question was asked in wave 6 and then not asked again until wave 14, then `workingStatusW6_W14` will need to be renamed to `workingStatusW6W14` prior to processing.
+  1. If the "education" item was actually asked in all waves 1 through 6, `educationW1_W6` will need to be renamed to `educationW1W2W3W4W5W6` prior to processing. __NOTE__: `educationW1W2W3W4W5W6` would conflict with the separate `educationW2`, `educationW3`, `educationW4`, and `educationW6` variables, causing an error during processing. This is a real scenario with the Combined Wave16 dataset, so `educationW1_W6` is renamed `educationW1W5` for successful processing in the default configuration.
+  2. If the "education" item was asked in wave 1 and then not asked again until wave 6, then `educationW1_W6` will need to be renamed to `educationW1W6` prior to processing. __NOTE__: `educationW1W6` would also conflict with the separate `educationW6` variable, causing an error during processing, but scenario #1 is used in the default configuration.
 
 Finally, note that all variables with the prefix "profile_" come from the YouGov information, which according to the codebook:
 
