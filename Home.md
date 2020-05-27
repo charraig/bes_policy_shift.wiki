@@ -42,3 +42,9 @@ The data is structured so that there is one row per respondent. The "wave" (e.g.
 > * __Variable__: Generic name for a column in a data set.
 
 There are, however, some variable names that don't follow this structure clearly. In particular, some variable names use underscore wave notation, e.g. `educationW1_W6`. To avoid confusion, we require that all variable names strictly follow the traditional "long" variable name notation, with each wave in which the question was asked explicitly included. See [Configuration](https://github.com/charraig/bes_policy_shift/wiki/2.-Configuration) for more details.
+
+## Repo Overview
+The repo is constructed with the following directories:
+* `src`: all the project code resides here
+* `data`: will need to be added after cloning the repo locally, where the BES dta file should go. Also acts as the cache.
+* `docs`: project documentation, including the variable workbook (`bes_variables.xlsx`) and the survey codebook.
