@@ -37,7 +37,8 @@ The data is structured so that there is one row per respondent. The "wave" (e.g.
 > * __Item__: The question asked, regardless of wave. Example: "lr1" is an item asked in various waves.
 > * __Wave__: A single wave, e.g. Wave 1.
 > * __Wave Cluster__: The wave grouping attached to an item, e.g. "W1W2W3W4W5".
-> * __Item Cluster__ or __Variable__: A specific item and wave cluster, e.g. "lr1W1W2W3W4W5".
+> * __Item Cluster__: A specific item and wave cluster, e.g. "lr1W1W2W3W4W5".
 > * __Item Group__: The group of all item clusters for an item, e.g. [`lr1W1W2W3W4W5`, `lr1W6`, ...].
+> * __Variable__: Generic name for a column in a data set.
 
 There are, however, some variable names that don't follow this structure clearly. In particular, some variable names use underscore wave notation, e.g. `educationW1_W6`. To avoid confusion, we require that all variable names strictly follow the traditional "long" variable name notation, with each wave in which the question was asked explicitly included. See [Configuration](https://github.com/charraig/bes_policy_shift/wiki/2.-Configuration) for more details.
