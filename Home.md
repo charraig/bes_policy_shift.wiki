@@ -12,8 +12,8 @@ For the desired analysis, we seek questions from the survey that capture the fol
   * Education level (primary or still student, low secondary-vocational, high secondary-vocational, higher vocational, or tertiary degree)
   * Income level
   * Objective level of financial hardship
-     * Increase or decrease of 25% of previous income
-     * Losing or finding a job
+     * Increase or decrease of previous income
+     * Job status changes
   * Subjective level of financial hardship
      * Reported job security
      * Evaluation of financial security
